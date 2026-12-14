@@ -1,6 +1,5 @@
 USE hr_analytics_db;
 
--- 1. Departments Insert Karein (6 Core Departments)
 INSERT INTO departments (dept_id, dept_name, location, budget_lakhs) VALUES
 (10, 'Engineering', 'Pune', 450.00),
 (20, 'Data & Analytics', 'Bengaluru', 280.00),
@@ -9,7 +8,6 @@ INSERT INTO departments (dept_id, dept_name, location, budget_lakhs) VALUES
 (50, 'Finance & Legal', 'Hyderabad', 190.00),
 (60, 'Customer Success', 'Bengaluru', 210.00);
 
--- 2. Recursive CTE ki madad se 1,000 Employees Generate Karein
 SET SESSION cte_max_recursion_depth = 1500;
 
 INSERT INTO employees (emp_id, first_name, last_name, gender, dob, hire_date, dept_id, job_role, education_level, work_mode)
@@ -31,21 +29,20 @@ SELECT
     DATE_ADD('2020-01-01', INTERVAL (n * 13) % 2450 DAY) AS hire_date,
     ELT(1 + (n % 6), 10, 20, 30, 40, 50, 60) AS dept_id,
     CASE (n % 6)
-        WHEN 0 THEN ELT(1 + (n % 3), 'Software Engineer', 'Senior Developer', '  devops engineer ') -- intentional messy text
+        WHEN 0 THEN ELT(1 + (n % 3), 'Software Engineer', 'Senior Developer', '  devops engineer ') 
         WHEN 1 THEN ELT(1 + (n % 3), 'Data Analyst', 'Senior Data Scientist', 'BI Developer')
-        WHEN 2 THEN ELT(1 + (n % 3), 'Sales Executive', 'Account Manager', 'sales executive') -- intentional case mismatch
+        WHEN 2 THEN ELT(1 + (n % 3), 'Sales Executive', 'Account Manager', 'sales executive') 
         WHEN 3 THEN ELT(1 + (n % 2), 'HR Generalist', 'Talent Acquisition')
         WHEN 4 THEN ELT(1 + (n % 2), 'Financial Analyst', 'Compliance Officer')
         ELSE ELT(1 + (n % 2), 'Support Specialist', 'Customer Success Lead')
     END AS job_role,
     CASE 
-        WHEN n % 25 = 0 THEN NULL -- intentional NULLs for cleaning practice
+        WHEN n % 25 = 0 THEN NULL
         ELSE ELT(1 + (n % 4), 'Bachelors', 'Masters', 'MBA', 'PhD')
     END AS education_level,
     ELT(1 + (n % 3), 'On-site', 'Hybrid', 'Remote') AS work_mode
 FROM seq;
 
--- 3. Compensation & Performance Data Populate Karein
 INSERT INTO compensation (emp_id, base_salary, bonus, salary_hike_pct, performance_rating, effective_date)
 SELECT 
     emp_id,
@@ -63,7 +60,6 @@ SELECT
     DATE_ADD(hire_date, INTERVAL 365 DAY) AS effective_date
 FROM employees;
 
--- 4. Attrition & Engagement Events Populate Karein (~18% realistic attrition)
 INSERT INTO attrition_events (emp_id, attrition_flag, termination_date, attrition_reason, overtime, job_satisfaction)
 SELECT 
     e.emp_id,
@@ -89,7 +85,6 @@ SELECT
     1 + ((e.emp_id * 5) % 4) AS job_satisfaction
 FROM employees e;
 
--- 5. Quick Verification Check
 SELECT 'departments' AS table_name, COUNT(*) AS row_count FROM departments
 UNION ALL
 SELECT 'employees', COUNT(*) FROM employees
