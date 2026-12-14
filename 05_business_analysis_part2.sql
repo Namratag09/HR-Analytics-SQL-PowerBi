@@ -1,8 +1,5 @@
 USE hr_analytics_db;
 
--- =========================================================================
--- Q5: Compensation Gap — Active vs. Attrited Avg Salary by Department
--- =========================================================================
 SELECT 
     d.dept_name,
     ROUND(AVG(CASE WHEN a.attrition_flag = 'No' THEN c.base_salary END), 0) AS avg_salary_active,
@@ -19,9 +16,6 @@ JOIN attrition_events a ON e.emp_id = a.emp_id
 GROUP BY d.dept_name
 ORDER BY salary_gap_inr DESC;
 
--- =========================================================================
--- Q6: Tenure Cohort Analysis (Using '2026-12-31' as reference cutoff date)
--- =========================================================================
 WITH tenure_data AS (
     SELECT 
         e.emp_id,
@@ -58,9 +52,6 @@ FROM cohorts
 GROUP BY tenure_bracket
 ORDER BY tenure_bracket;
 
--- =========================================================================
--- Q7: Top Attrition Reasons & Percentage Share (Window Function SUM OVER)
--- =========================================================================
 WITH reason_counts AS (
     SELECT 
         attrition_reason,
@@ -77,9 +68,6 @@ SELECT
 FROM reason_counts
 ORDER BY reason_rank;
 
--- =========================================================================
--- Dashboard-Ready SQL View for Power BI & Excel Export
--- =========================================================================
 CREATE OR REPLACE VIEW vw_hr_analytics_master AS
 SELECT 
     e.emp_id,
