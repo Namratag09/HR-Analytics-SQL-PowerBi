@@ -1,8 +1,7 @@
--- 1. Database Create aur Select Karein
+
 CREATE DATABASE IF NOT EXISTS hr_analytics_db;
 USE hr_analytics_db;
 
--- 2. Table 1: Departments (Master Table)
 CREATE TABLE departments (
     dept_id INT PRIMARY KEY,
     dept_name VARCHAR(50) NOT NULL,
@@ -10,7 +9,6 @@ CREATE TABLE departments (
     budget_lakhs DECIMAL(10, 2)
 );
 
--- 3. Table 2: Employees (Core Workforce Table)
 CREATE TABLE employees (
     emp_id INT PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
@@ -25,7 +23,6 @@ CREATE TABLE employees (
     FOREIGN KEY (dept_id) REFERENCES departments(dept_id)
 );
 
--- 4. Table 3: Compensation & Performance
 CREATE TABLE compensation (
     comp_id INT PRIMARY KEY AUTO_INCREMENT,
     emp_id INT NOT NULL,
@@ -37,7 +34,6 @@ CREATE TABLE compensation (
     FOREIGN KEY (emp_id) REFERENCES employees(emp_id)
 );
 
--- 5. Table 4: Attrition & Engagement
 CREATE TABLE attrition_events (
     event_id INT PRIMARY KEY AUTO_INCREMENT,
     emp_id INT NOT NULL,
