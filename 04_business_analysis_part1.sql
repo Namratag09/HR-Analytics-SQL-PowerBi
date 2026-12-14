@@ -1,8 +1,4 @@
 USE hr_analytics_db;
-
--- =========================================================================
--- Q1: Workforce Mix & Attrition Rate by Department (Joins & Conditional Agg)
--- =========================================================================
 SELECT 
     d.dept_name,
     d.location,
@@ -19,9 +15,6 @@ LEFT JOIN attrition_events a ON e.emp_id = a.emp_id
 GROUP BY d.dept_name, d.location
 ORDER BY attrition_rate_pct DESC;
 
--- =========================================================================
--- Q2: Attrition Drivers — Overtime & Job Satisfaction Impact (CTE + Join)
--- =========================================================================
 WITH engagement_summary AS (
     SELECT 
         a.overtime,
@@ -41,9 +34,6 @@ SELECT
 FROM engagement_summary
 ORDER BY overtime DESC, job_satisfaction ASC;
 
--- =========================================================================
--- Q3: Top 3 Highest-Paid Employees per Department (CTE + DENSE_RANK)
--- =========================================================================
 WITH ranked_salaries AS (
     SELECT 
         d.dept_name,
@@ -64,9 +54,6 @@ FROM ranked_salaries
 WHERE dept_salary_rank <= 3
 ORDER BY dept_name, dept_salary_rank;
 
--- =========================================================================
--- Q4: YoY Hiring Trend & Cumulative Growth (CTE + LAG & Running Total)
--- =========================================================================
 WITH yearly_hires AS (
     SELECT 
         YEAR(hire_date) AS hire_year,
